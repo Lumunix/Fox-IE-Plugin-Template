@@ -1,0 +1,7 @@
+node_modules/
+.fox-ie/
+fox-ie-sdk-*.tgz
+coverage/
+.DS_Store
+.env
+.env.*

@@ -1,0 +1,57 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # Optional: a read-only token for Lumunix/Fox-IE. When set, CI builds
+      # @fox-ie/sdk from the FOX-IE source at FOXIE_SDK_REF instead of npm.
+      FOX_IE_REPO_TOKEN: ${{ secrets.FOX_IE_REPO_TOKEN }}
+      FOXIE_SDK_REF: main
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+
+      - name: Check out FOX-IE (SDK source)
+        if: ${{ env.FOX_IE_REPO_TOKEN != '' }}
+        uses: actions/checkout@v4
+        with:
+          repository: Lumunix/Fox-IE
+          ref: ${{ env.FOXIE_SDK_REF }}
+          token: ${{ secrets.FOX_IE_REPO_TOKEN }}
+          path: .fox-ie
+
+      - name: Build @fox-ie/sdk from source
+        if: ${{ env.FOX_IE_REPO_TOKEN != '' }}
+        working-directory: .fox-ie
+        run: |
+          npm ci --ignore-scripts
+          npm run sdk:build
+          npm pack ./packages/sdk/dist --pack-destination "$GITHUB_WORKSPACE"
+
+      - name: Install dependencies
+        run: |
+          if ls fox-ie-sdk-*.tgz >/dev/null 2>&1; then
+            npm pkg delete "devDependencies.@fox-ie/sdk" "peerDependencies.@fox-ie/sdk"
+            npm install
+            npm install --no-save ./fox-ie-sdk-*.tgz
+          else
+            npm install
+          fi
+
+      - name: Plugin check (SDK-only imports, sdkVersion, risk scan) and types
+        run: npm run check
+
+      - name: Tests (unit, hooks, accessibility)
+        run: npm test

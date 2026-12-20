@@ -1,0 +1,19 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    groups:
+      fox-ie-sdk:
+        patterns:
+          - '@fox-ie/sdk'
+      tooling:
+        patterns:
+          - '*'
+        exclude-patterns:
+          - '@fox-ie/sdk'
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly

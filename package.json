@@ -1,0 +1,52 @@
+{
+	"name": "@your-scope/foxie-plugin-example",
+	"version": "0.1.0",
+	"description": "Starter FOX-IE plugin: a Highlight post type with a composer action, card, and plugin page",
+	"type": "module",
+	"license": "MIT",
+	"exports": {
+		"./plugin": "./src/plugin.ts",
+		"./plugin.server": "./src/plugin.server.ts",
+		"./plugin.client": "./src/plugin.client.ts",
+		"./lib/*": "./src/lib/*"
+	},
+	"files": [
+		"src",
+		"drizzle",
+		"drizzle.config.ts"
+	],
+	"foxie": {
+		"id": "example",
+		"external": true,
+		"riskAllowances": {
+			"drizzle-orm": "Reads and writes the plugin's own example.highlights table (pgSchema 'example') through the host database exposed by @fox-ie/sdk/server"
+		}
+	},
+	"scripts": {
+		"check": "foxie-plugin-check && svelte-check --tsconfig ./tsconfig.json --fail-on-warnings",
+		"test": "vitest run",
+		"test:watch": "vitest"
+	},
+	"peerDependencies": {
+		"@fox-ie/sdk": "^0.1.0",
+		"@sveltejs/kit": "^2.70.0",
+		"drizzle-orm": "^0.45.2",
+		"svelte": "^5.57.0"
+	},
+	"devDependencies": {
+		"@fox-ie/sdk": "^0.1.0",
+		"@sveltejs/kit": "^2.70.0",
+		"@sveltejs/vite-plugin-svelte": "^6.2.0",
+		"@types/jsdom": "^21.1.7",
+		"@types/node": "^24.0.0",
+		"axe-core": "^4.10.0",
+		"drizzle-kit": "^0.31.0",
+		"drizzle-orm": "^0.45.2",
+		"jsdom": "^26.1.0",
+		"svelte": "^5.57.0",
+		"svelte-check": "^4.3.0",
+		"typescript": "^5.9.0",
+		"vite": "^7.1.0",
+		"vitest": "^3.2.0"
+	}
+}
