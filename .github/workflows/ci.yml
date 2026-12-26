@@ -51,7 +51,10 @@ jobs:
           '
           printf '%s\n' 'registry=https://registry.npmjs.org' > .npmrc
           rm -rf node_modules
+          npm pack .foxie/packages/sdk/dist --pack-destination "$RUNNER_TEMP"
           NPM_CONFIG_USERCONFIG="$PWD/.npmrc" npm install
+          NPM_CONFIG_USERCONFIG="$PWD/.npmrc" npm install "$RUNNER_TEMP"/fox-ie-sdk-*.tgz
+          rm -rf .foxie
 
       - name: Plugin check (SDK-only imports, sdkVersion, risk scan) and types
         run: npm run check
