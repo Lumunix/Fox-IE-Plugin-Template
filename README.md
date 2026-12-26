@@ -1,4 +1,10 @@
-# FOX-IE Plugin Template
+<p align="center">
+  <img src="static/FOXIE-trimmed-rainbow.gif" alt="Fox-IE" width="256" height="256" />
+</p>
+
+<h1 align="center">FOX-IE Plugin Template</h1>
+
+<p align="center"><strong>Starter repository for building a FOX-IE add-on.</strong></p>
 
 Starter repository for building an add-on for [FOX-IE](https://github.com/Fox-IE/Fox-IE), a modular social platform. A FOX-IE plugin can add a new **post type** that appears in the shared feed (with its own card content and composer action) **and** its own pages and APIs under `/<id>`, all through the `@fox-ie/sdk` package.
 
