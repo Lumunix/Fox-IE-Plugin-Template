@@ -1,6 +1,6 @@
 # FOX-IE Plugin Template
 
-Starter repository for building an add-on for [FOX-IE](https://github.com/Lumunix/Fox-IE), a modular social platform. A FOX-IE plugin can add a new **post type** that appears in the shared feed (with its own card content and composer action) **and** its own pages and APIs under `/<id>`, all through the `@fox-ie/sdk` package.
+Starter repository for building an add-on for [FOX-IE](https://github.com/Fox-IE/Fox-IE), a modular social platform. A FOX-IE plugin can add a new **post type** that appears in the shared feed (with its own card content and composer action) **and** its own pages and APIs under `/<id>`, all through the `@fox-ie/sdk` package.
 
 This template ships a working example plugin, **Highlights**:
 
@@ -124,7 +124,7 @@ The harness runs `foxie-plugin-check`, links the package, enables `FOX_IE_PLUGIN
 | `npm run check` | `foxie-plugin-check` (SDK-only imports, compatible `sdkVersion`, risk scan) and `svelte-check` |
 | `npm test` | Unit tests, hook tests with mocked storage, and an axe WCAG 2.1 AA scan of the card and composer form |
 
-CI (`.github/workflows/ci.yml`) runs both on every push and pull request. Until `@fox-ie/sdk` is published to npm, CI builds the SDK from the FOX-IE source when the repository secret `FOX_IE_REPO_TOKEN` (read access to `Lumunix/Fox-IE`) is set.
+CI (`.github/workflows/ci.yml`) runs both on every push and pull request. Until `@fox-ie/sdk` is published to npm, CI builds the SDK from the FOX-IE source when the repository secret `FOX_IE_REPO_TOKEN` (read access to `Fox-IE/Fox-IE`) is set.
 
 ## Rules for external plugins
 

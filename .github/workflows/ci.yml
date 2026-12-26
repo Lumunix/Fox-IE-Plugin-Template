@@ -12,7 +12,7 @@ jobs:
   check:
     runs-on: ubuntu-latest
     env:
-      # Optional: a read-only token for Lumunix/Fox-IE. When set, CI builds
+      # Optional: a read-only token for Fox-IE/Fox-IE. When set, CI builds
       # @fox-ie/sdk from the FOX-IE source at FOXIE_SDK_REF instead of npm.
       FOX_IE_REPO_TOKEN: ${{ secrets.FOX_IE_REPO_TOKEN }}
       FOXIE_SDK_REF: main
@@ -27,7 +27,7 @@ jobs:
         if: ${{ env.FOX_IE_REPO_TOKEN != '' }}
         uses: actions/checkout@v4
         with:
-          repository: Lumunix/Fox-IE
+          repository: Fox-IE/Fox-IE
           ref: ${{ env.FOXIE_SDK_REF }}
           token: ${{ secrets.FOX_IE_REPO_TOKEN }}
           path: .fox-ie
