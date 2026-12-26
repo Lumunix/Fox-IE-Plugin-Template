@@ -21,10 +21,37 @@ jobs:
           registry-url: https://npm.pkg.github.com
           scope: '@fox-ie'
 
-      - name: Install dependencies
+      - name: Install from GitHub Packages
+        id: packages
+        continue-on-error: true
         env:
-          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          NODE_AUTH_TOKEN: ${{ secrets.FOX_IE_PACKAGES_TOKEN || secrets.GITHUB_TOKEN }}
         run: npm install
+
+      - name: Checkout FOX-IE for SDK fallback
+        if: steps.packages.outcome == 'failure'
+        uses: actions/checkout@v4
+        with:
+          repository: Fox-IE/Fox-IE
+          path: .foxie
+          token: ${{ secrets.FOX_IE_REPO_TOKEN || secrets.FOX_IE_PACKAGES_TOKEN }}
+          submodules: recursive
+
+      - name: Install SDK built from FOX-IE
+        if: steps.packages.outcome == 'failure'
+        run: |
+          npm ci --prefix .foxie
+          npm run sdk:build --prefix .foxie
+          node -e '
+            const fs = require("fs");
+            const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
+            pkg.devDependencies["@fox-ie/sdk"] = "file:.foxie/packages/sdk/dist";
+            if (pkg.peerDependencies) pkg.peerDependencies["@fox-ie/sdk"] = "file:.foxie/packages/sdk/dist";
+            fs.writeFileSync("package.json", JSON.stringify(pkg, null, 2) + "\n");
+          '
+          printf '%s\n' 'registry=https://registry.npmjs.org' > .npmrc
+          rm -rf node_modules
+          NPM_CONFIG_USERCONFIG="$PWD/.npmrc" npm install
 
       - name: Plugin check (SDK-only imports, sdkVersion, risk scan) and types
         run: npm run check

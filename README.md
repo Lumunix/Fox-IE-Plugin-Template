@@ -124,7 +124,7 @@ The harness runs `foxie-plugin-check`, links the package, enables `FOX_IE_PLUGIN
 | `npm run check` | `foxie-plugin-check` (SDK-only imports, compatible `sdkVersion`, risk scan) and `svelte-check` |
 | `npm test` | Unit tests, hook tests with mocked storage, and an axe WCAG 2.1 AA scan of the card and composer form |
 
-CI (`.github/workflows/ci.yml`) runs both on every push and pull request. It installs `@fox-ie/sdk` from private GitHub Packages with the Actions `GITHUB_TOKEN` after `@fox-ie/sdk` grants this repository read access. Outside clones set a packages-read token and `@fox-ie:registry=https://npm.pkg.github.com`.
+CI (`.github/workflows/ci.yml`) runs both on every push and pull request. It installs `@fox-ie/sdk` from private GitHub Packages with `FOX_IE_PACKAGES_TOKEN` or the Actions `GITHUB_TOKEN` after `@fox-ie/sdk` grants this repository read access. When Packages access is unavailable, CI checks out Fox-IE with `FOX_IE_REPO_TOKEN` or `FOX_IE_PACKAGES_TOKEN`, builds the SDK, and installs that build. Outside clones set a packages-read token and `@fox-ie:registry=https://npm.pkg.github.com`.
 
 ## Rules for external plugins
 
